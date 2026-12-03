@@ -154,24 +154,19 @@ export function Connections() {
   );
 
   return (
-    <div className="connections-page flex min-h-screen flex-col bg-bg">
-      <header className="flex h-16 shrink-0 items-center justify-between border-b border-border px-5 sm:px-10">
-        <div className="flex min-w-0 items-center gap-3">
-          <img src="/logo.svg" alt="" width={28} height={28} className="shrink-0" />
-          <span className="text-base font-bold tracking-tight text-primary">JustDB</span>
-          <span className="hidden h-5 w-px bg-border sm:block" aria-hidden="true" />
-          <span className="hidden truncate text-xs text-secondary sm:block">Just your data, no bullshit.</span>
-        </div>
+    <div className="connections-page flex h-screen flex-col bg-bg">
+      <header data-tauri-drag-region="deep" className="flex h-12 shrink-0 items-center justify-end border-b border-border px-4">
         <button
           type="button"
           onClick={() => window.dispatchEvent(new CustomEvent('justdb:open-settings'))}
-          className="flex size-10 shrink-0 items-center justify-center rounded-lg border border-border text-secondary hover:bg-bg-secondary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+          className="flex size-7 shrink-0 items-center justify-center rounded-md text-secondary hover:bg-bg-secondary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           title="Settings"
           aria-label="Settings"
         >
-          <Settings className="size-5" strokeWidth={1.5} />
+          <Settings className="size-4" strokeWidth={1.5} />
         </button>
       </header>
+      <div className="min-h-0 flex-1 overflow-y-auto">
       <main className="w-full flex-1 px-5 pb-10 pt-12 sm:px-8 lg:pt-14">
         <div className="mx-auto w-full max-w-6xl">
             <div className="connection-intro mx-auto mb-8 max-w-xl">
@@ -314,7 +309,8 @@ export function Connections() {
 
         </div>
       </main>
-      <footer className="border-t border-border px-5 py-5 text-center text-meta text-muted">
+      </div>
+      <footer className="shrink-0 border-t border-border px-5 py-5 text-center text-meta text-muted">
         Built by <a href="https://kreativekorna.com" target="_blank" rel="noopener noreferrer" className="font-medium text-accent hover:underline">KreativeKorna Concepts</a>
       </footer>
     </div>

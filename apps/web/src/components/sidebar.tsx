@@ -91,7 +91,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
     >
       {/* Header band — matches the main Header height so the top border line
           runs flush across both panes and the sidebar no longer looks headless. */}
-      <div className="h-12 flex-shrink-0 flex items-center gap-2 px-3 border-b border-border">
+      <div data-tauri-drag-region="deep" className="h-12 flex-shrink-0 flex items-center gap-2 px-3 border-b border-border mac-titlebar:pl-22">
         <Database className="h-4 w-4 text-muted flex-shrink-0" />
         <Tooltip label={databaseName}>
           <span className="text-sm font-medium text-primary truncate" >

@@ -1,5 +1,7 @@
 @import "@codellyson/justui/tailwind.css";
 
+@custom-variant mac-titlebar (&:where([data-titlebar=overlay] *));
+
 
 /* App-only additions on top of JustUI's theme. */
 @theme {

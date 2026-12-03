@@ -60,7 +60,8 @@ export const Header: React.FC<HeaderProps> = ({
       </div>
     )}
     <header
-      className="h-12 bg-bg border-b border-border flex items-center justify-between pl-3 pr-4 md:pr-6"
+      data-tauri-drag-region="deep"
+      className={`h-12 bg-bg border-b border-border flex items-center justify-between pl-3 pr-4 md:pr-6 ${isConnected && !sidebarOpen ? 'mac-titlebar:pl-22' : ''}`}
     >
       <div
         className="flex items-center gap-2 md:gap-3"
