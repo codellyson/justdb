@@ -242,7 +242,7 @@ export function Connections() {
                         <p className="text-xs text-muted">
                           {sqliteScanning || !sqliteScanStarted.current ? 'Looking for SQLite and local D1 files…' : sqliteScanError
                             ? 'Could not scan these folders.'
-                            : 'No SQLite or local D1 files found in common folders.'}
+                            : 'No SQLite or local D1 files found in common project folders. Use Choose folder… to scan another one.'}
                         </p>
                       )}
                       {sqliteScanError && sqliteFiles.length > 0 && (

@@ -245,21 +245,18 @@ async fn db_discover_sqlite(
             .path()
             .home_dir()
             .map_err(|e| CommandError::Query(e.to_string()))?;
-        [
-            "Desktop/workfolder/personal-projects",
-            "Desktop/workfolder",
-            "Desktop",
-            "Documents",
-            "Downloads",
-            "Projects",
-            "Developer",
-            "dev",
-            "code",
-            "workfolder",
-        ]
-        .into_iter()
-        .map(|name| home.join(name))
-        .collect()
+        // macOS asks for permission per folder for Desktop, Documents and Downloads,
+        // so an automatic scan stays out of them; "Choose folder…" covers them.
+        let protected: &[&str] = if cfg!(target_os = "macos") {
+            &[]
+        } else {
+            &["Desktop", "Documents", "Downloads"]
+        };
+        ["Projects", "Developer", "dev", "code", "workfolder"]
+            .iter()
+            .chain(protected)
+            .map(|name| home.join(name))
+            .collect()
     };
     tauri::async_runtime::spawn_blocking(move || discovery::discover_sqlite_files(roots))
         .await
