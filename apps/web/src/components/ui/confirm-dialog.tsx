@@ -25,7 +25,7 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({ isOpen, onConfirm,
   };
   return (
     <Modal isOpen={isOpen} onClose={cancel} title={title} preventClose={busy}>
-      <p className="text-sm leading-relaxed text-secondary">{message}</p>
+      <p className="wrap-anywhere text-sm leading-relaxed text-secondary">{message}</p>
       {error && <p role="alert" className="mt-4 text-sm text-danger">{error}</p>}
       <div className="modal-actions">
         <Button data-modal-autofocus variant="secondary" size="sm" onClick={cancel} disabled={busy}>Cancel</Button>
