@@ -9,7 +9,6 @@ const KEYS = {
   idleMin: 'justdb-idle-timeout-min',
   lineNumbers: 'justdb-editor-line-numbers',
   telemetry: 'justdb-telemetry-enabled',
-  telemetryNoticeSeen: 'justdb-telemetry-notice-seen',
 } as const;
 
 /** Event dispatched when an editor-affecting pref changes, so open editors
@@ -73,22 +72,6 @@ export const getTelemetryEnabled = (): boolean => {
 export const setTelemetryEnabled = (on: boolean) => {
   try {
     localStorage.setItem(KEYS.telemetry, on ? '1' : '0');
-  } catch {
-    // ignore
-  }
-};
-
-/** One-time first-run notice that anonymous analytics is on. */
-export const getTelemetryNoticeSeen = (): boolean => {
-  try {
-    return localStorage.getItem(KEYS.telemetryNoticeSeen) === '1';
-  } catch {
-    return true;
-  }
-};
-export const setTelemetryNoticeSeen = () => {
-  try {
-    localStorage.setItem(KEYS.telemetryNoticeSeen, '1');
   } catch {
     // ignore
   }

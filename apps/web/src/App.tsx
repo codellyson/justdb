@@ -10,7 +10,7 @@ import { PendingChangesProvider } from './contexts/pending-changes-context';
 import { ToastContainer } from './components/ui/toast';
 import { UpdatePrompt } from './components/update-prompt';
 import { SettingsModal, type SettingsTab } from './components/settings-modal';
-import { TelemetryNotice } from './components/telemetry-notice';
+import { AppOpenedTracker } from './components/app-opened-tracker';
 import { Home } from './routes/Home';
 import { Query } from './routes/Query';
 
@@ -109,7 +109,7 @@ export function App() {
                 <SettingsWorkspace />
                 <ToastContainer />
                 <UpdatePrompt />
-                <TelemetryNotice />
+                <AppOpenedTracker />
               </DashboardProvider>
             </PendingChangesProvider>
           </ConnectionProvider>
