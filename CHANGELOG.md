@@ -4,6 +4,21 @@ All notable changes to JustDB are documented here. Format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.6] - 2026-12-03
+
+### Added
+- **desktop:** Put the macOS window buttons in the app header ([0a53044](https://github.com/codellyson/justdb/commit/0a5304401e997cfc82030d48de8421dd0f411c92))
+- **connections:** Select and remove several saved connections at once ([71aa742](https://github.com/codellyson/justdb/commit/71aa74220ed59887a4a53ba9475ec3ab5dd787b6))
+
+
+### Dependencies
+- **deps:** JustUI 1.0.4 ([aa5285c](https://github.com/codellyson/justdb/commit/aa5285c968f635e2fa886aec7031382452b15ce3))
+
+
+### Fixed
+- **dialog:** Wrap long names in confirmation messages ([e4c8e2a](https://github.com/codellyson/justdb/commit/e4c8e2abf474fcdae4062c43cf53d945bd59e809))
+- **discovery:** Stop asking for folder access on macOS ([d8f6d7d](https://github.com/codellyson/justdb/commit/d8f6d7d9da24681e4a8886a8d1b8ef705160e667))
+
 ## [0.2.5] - 2026-10-27
 
 ### Added
