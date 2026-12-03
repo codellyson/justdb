@@ -22,7 +22,7 @@ jobs:
           #     produce the .app.tar.gz the in-app updater consumes. Without
           #     `app` in the list, macOS users on a prior version can never
           #     auto-update — they have to revisit the releases page.
-          - platform: macos-latest
+          - platform: macos-15
             args: '--target universal-apple-darwin --bundles app,dmg'
           # Windows → both NSIS (.exe) and WiX (.msi). Tauri produces both
           # from the same build; --bundles just filters what gets emitted.
@@ -53,7 +53,7 @@ jobs:
         uses: dtolnay/rust-toolchain@stable
 
       - name: Add macOS targets
-        if: matrix.platform == 'macos-latest'
+        if: matrix.platform == 'macos-15'
         run: rustup target add aarch64-apple-darwin x86_64-apple-darwin
 
       - name: Cache cargo build
