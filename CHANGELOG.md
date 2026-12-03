@@ -4,6 +4,11 @@ All notable changes to JustDB are documented here. Format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.9] - 2026-12-03
+
+### Fixed
+- **privacy:** Drop the usage-stats popup ([0586489](https://github.com/codellyson/justdb/commit/058648958c69219dccbd566606bff293bffa3f86))
+
 ## [0.2.8] - 2026-12-03
 
 ### Build
