@@ -4,6 +4,19 @@ All notable changes to JustDB are documented here. Format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.8] - 2026-12-03
+
+### Build
+- **macos:** Sign the app with an ad-hoc identity ([b08676c](https://github.com/codellyson/justdb/commit/b08676ca054f3e70be3411cfb2048fee38a10fb6))
+
+
+### CI
+- **release:** Build macOS on macos-15 ([f18b22c](https://github.com/codellyson/justdb/commit/f18b22cc087206563f540c552e233ea194cc9b87))
+
+
+### Fixed
+- **connections:** Make the footer shorter ([1723b6b](https://github.com/codellyson/justdb/commit/1723b6bc95508395a9572b5635006f2fcff83b53))
+
 ## [0.2.7] - 2026-12-03
 
 ### Added
