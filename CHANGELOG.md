@@ -4,6 +4,11 @@ All notable changes to JustDB are documented here. Format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.7] - 2026-12-03
+
+### Added
+- **updater:** Let people choose when JustDB restarts after an update ([c05d492](https://github.com/codellyson/justdb/commit/c05d492392580255f05c8adc36b742f2fadd7d14))
+
 ## [0.2.6] - 2026-12-03
 
 ### Added

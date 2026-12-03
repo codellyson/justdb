@@ -1,6 +1,6 @@
 [package]
 name = "justdb"
-version = "0.2.6"
+version = "0.2.7"
 description = "JustDB desktop"
 authors = ["KreativeKorna"]
 license = ""
