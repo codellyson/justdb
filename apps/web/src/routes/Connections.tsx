@@ -310,7 +310,7 @@ export function Connections() {
         </div>
       </main>
       </div>
-      <footer className="shrink-0 border-t border-border px-5 py-5 text-center text-meta text-muted">
+      <footer className="shrink-0 border-t border-border px-5 py-2 text-center text-meta text-muted">
         Built by <a href="https://kreativekorna.com" target="_blank" rel="noopener noreferrer" className="font-medium text-accent hover:underline">KreativeKorna Concepts</a>
       </footer>
     </div>
