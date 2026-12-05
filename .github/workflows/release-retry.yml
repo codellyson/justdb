@@ -1,0 +1,34 @@
+# GitHub sometimes cancels a Release job after 15 minutes because no hosted
+# runner picked it up (it has happened to the macOS job on most releases).
+# A job that never started can't retry itself, so this reruns the failed
+# jobs of that Release run once.
+
+name: Release retry
+
+on:
+  workflow_run:
+    workflows: [Release]
+    types: [completed]
+
+permissions:
+  actions: write
+
+jobs:
+  rerun:
+    if: github.event.workflow_run.conclusion == 'failure' && github.event.workflow_run.run_attempt == 1
+    runs-on: ubuntu-latest
+    steps:
+      - name: Rerun jobs that never got a runner
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+        run: |
+          unclaimed=$(gh api "repos/$GH_REPO/actions/runs/$RUN_ID/jobs" \
+            --jq '[.jobs[] | select(.conclusion == "cancelled" and (.runner_name // "") == "")] | length')
+          if [ "$unclaimed" -eq 0 ]; then
+            echo "No job was left without a runner; a real failure, not retrying."
+            exit 0
+          fi
+          echo "$unclaimed job(s) never got a runner; rerunning failed jobs."
+          gh run rerun "$RUN_ID" --failed
